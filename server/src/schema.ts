@@ -1,0 +1,56 @@
+import { integer, real, sqliteTable, text } from "drizzle-orm/sqlite-core";
+
+export const listings = sqliteTable("listings", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  source: text("source").notNull(),
+  sourceUrl: text("source_url").notNull(),
+  title: text("title").notNull(),
+  city: text("city"),
+  department: text("department"),
+  region: text("region"),
+  lat: real("lat"),
+  lng: real("lng"),
+  sector: text("sector").notNull().default("Autre"),
+  sectorRaw: text("sector_raw"),
+  price: integer("price"),
+  priceText: text("price_text"),
+  revenue: integer("revenue"),
+  revenueText: text("revenue_text"),
+  cashFlow: integer("cash_flow"),
+  cashFlowText: text("cash_flow_text"),
+  rentMonthly: integer("rent_monthly"),
+  surfaceM2: integer("surface_m2"),
+  employees: integer("employees"),
+  yearEstablished: integer("year_established"),
+  inventoryText: text("inventory_text"),
+  sellerFinancing: integer("seller_financing").notNull().default(0),
+  realEstateIncluded: integer("real_estate_included").notNull().default(0),
+  leaseText: text("lease_text"),
+  brokerName: text("broker_name"),
+  brokerCompany: text("broker_company"),
+  publishedAt: integer("published_at", { mode: "timestamp_ms" }),
+  description: text("description"),
+  facilities: text("facilities"),
+  supportTraining: text("support_training"),
+  reasonSelling: text("reason_selling"),
+  isActive: integer("is_active").notNull().default(1),
+  missCount: integer("miss_count").notNull().default(0),
+  firstSeenAt: integer("first_seen_at", { mode: "timestamp_ms" }).notNull(),
+  lastSeenAt: integer("last_seen_at", { mode: "timestamp_ms" }).notNull(),
+});
+
+export const favorites = sqliteTable("favorites", {
+  listingId: integer("listing_id").primaryKey(),
+  note: text("note").notNull().default(""),
+  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
+});
+
+export const syncRuns = sqliteTable("sync_runs", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  startedAt: integer("started_at", { mode: "timestamp_ms" }).notNull(),
+  finishedAt: integer("finished_at", { mode: "timestamp_ms" }),
+  status: text("status").notNull().default("running"),
+  listingsFound: integer("listings_found").notNull().default(0),
+  listingsNew: integer("listings_new").notNull().default(0),
+  message: text("message"),
+});
